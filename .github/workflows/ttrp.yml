@@ -1,0 +1,30 @@
+# TTRP check. Runs on every push. Do not change this file: TTRP compares it with the starter when you hand in.
+name: TTRP check
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ttrp-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install
+        run: python -m pip install -r requirements.txt
+      - name: Pipeline (make data, then describe, split, baseline, train if your Makefile has them)
+        run: python .ttrp/run_pipeline.py
+      - name: Tests
+        run: python .ttrp/run_tests.py
+      - name: TTRP deploy check (make score, then make serve, if your Makefile has them)
+        if: always()
+        timeout-minutes: 8
+        run: python .ttrp/deploy_check.py
+      - name: TTRP outputs
+        if: always()
+        run: python .ttrp/summarise.py
