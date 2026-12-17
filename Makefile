@@ -12,8 +12,8 @@ setup:            ## make a virtual environment and install the libraries
 doctor:           ## check your laptop is ready, with the fix for anything missing
 	$(PY) tools/doctor.py
 
-data:             ## build the dataset (the example only loads and checks orders.csv)
-	$(PY) -m src.load
+data:             ## build orders.parquet, customer_month.parquet, and validation_report.json
+	$(PY) -m src.run_data
 
 test:             ## run every test, the same way GitHub Actions does
 	$(PY) .ttrp/run_tests.py
