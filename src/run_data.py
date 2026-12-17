@@ -46,7 +46,7 @@ def run_pipeline(
         'orders_rows_written': len(orders_df),
         'status_counts': status_counts,
         'customer_month_rows_written': len(cm_df),
-        'unique_customers': int(cm_df['customer_id'].nunique()) if not cm_df.empty else 0,
+        'unique_customers': int(cm_df['Customer_ID'].nunique()) if not cm_df.empty else 0,
         'complete_months': complete_months,
         'forecast_months': forecast_months,
         'positive_target_count': pos_count,

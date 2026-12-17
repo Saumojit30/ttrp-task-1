@@ -1,6 +1,6 @@
 """Build customer-month features and repeat-purchase target (customer_month.parquet)."""
 from collections import defaultdict
-from datetime import date, timedelta
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -16,13 +16,18 @@ COVERAGE_PATH = RAW / 'coverage.json'
 OUT_PATH = Path('data/processed/customer_month.parquet')
 
 COLUMNS = [
-    'customer_id',
+    'Customer_ID',
     'forecast_month',
+    'orders_1m',
     'orders_3m',
-    'value_3m',
+    'orders_6m',
     'units_3m',
+    'value_3m',
+    'avg_order_value_3m',
+    'active_months_6m',
+    'days_since_last_order',
     'distinct_products_3m',
-    'recency_days',
+    'month_of_year',
     'buys_next_month',
 ]
 
@@ -36,6 +41,23 @@ def _add_months(month_start, delta):
     total = month_start.year * 12 + (month_start.month - 1) + delta
     year, month0 = divmod(total, 12)
     return date(year, month0 + 1, 1)
+
+
+def _validate_complete_months(coverage_path):
+    cov_path = Path(coverage_path)
+    cov = json.loads(cov_path.read_text(encoding='utf-8'))
+    months = sorted(cov.get('complete_months', []))
+    if not months:
+        raise BadInput(f'{cov_path.name}: complete_months is missing or empty')
+    expected = _month_start(months[0])
+    for month_str in months:
+        actual = _month_start(month_str)
+        if actual != expected:
+            raise BadInput(
+                f'{cov_path.name}: missing month {expected.strftime("%Y-%m")} in complete_months'
+            )
+        expected = _add_months(expected, 1)
+    return months
 
 
 def _load_order_products(events_path):
@@ -57,9 +79,8 @@ def build_customer_month(
     events_path=RAW_EXPORT,
     coverage_path=COVERAGE_PATH,
     output_path=OUT_PATH,
-    lookback_months=3,
 ):
-    """Create one row per (customer_id, forecast_month) with leakage-free features."""
+    """Create one row per (Customer_ID, forecast_month) for active 6M customers."""
     orders = pd.read_parquet(orders_path)
     orders['order_date'] = pd.to_datetime(orders['order_date']).dt.date
 
@@ -68,14 +89,7 @@ def build_customer_month(
         raise BadInput(f'{Path(customers_path).name}: missing Customer_ID column')
     customer_ids = sorted(customers_df['Customer_ID'].dropna().unique())
 
-    cov = json.loads(Path(coverage_path).read_text(encoding='utf-8'))
-    complete_months = sorted(cov.get('complete_months', []))
-    if len(complete_months) <= lookback_months:
-        raise BadInput(
-            f'{Path(coverage_path).name}: need more than {lookback_months} complete months'
-        )
-    forecast_months = complete_months[lookback_months:]
-
+    complete_months = _validate_complete_months(coverage_path)
     products_by_order = _load_order_products(events_path)
 
     # Only fulfilled orders count toward repeat purchases and purchase history.
@@ -92,44 +106,56 @@ def build_customer_month(
         )
 
     rows = []
-    for forecast_month in forecast_months:
+    for forecast_month in complete_months:
         m_start = _month_start(forecast_month)
         m_end = _add_months(m_start, 1)
-        win_start = _add_months(m_start, -lookback_months)
-        snapshot_date = m_start - timedelta(days=1)
+        w1_start = _add_months(m_start, -1)
+        w3_start = _add_months(m_start, -3)
+        w6_start = _add_months(m_start, -6)
+        month_of_year = forecast_month.split('-')[1]
 
         for customer_id in customer_ids:
             cust_orders = orders_by_customer.get(customer_id, [])
 
-            # Features: strictly before m_start (no leakage from forecast_month or later)
-            window_orders = [o for o in cust_orders if win_start <= o[0] < m_start]
-            prior_orders = [o for o in cust_orders if o[0] < m_start]
+            # Only include customers with >= 1 fulfilled order in the 6 months before t.
+            orders_6m_list = [o for o in cust_orders if w6_start <= o[0] < m_start]
+            if not orders_6m_list:
+                continue
 
-            orders_3m = len(window_orders)
-            units_3m = sum(o[1] for o in window_orders)
-            value_3m = sum(o[2] for o in window_orders)
+            orders_1m_list = [o for o in orders_6m_list if o[0] >= w1_start]
+            orders_3m_list = [o for o in orders_6m_list if o[0] >= w3_start]
+
+            orders_1m = len(orders_1m_list)
+            orders_3m = len(orders_3m_list)
+            orders_6m = len(orders_6m_list)
+            units_3m = sum(o[1] for o in orders_3m_list)
+            value_3m = sum(o[2] for o in orders_3m_list)
+            avg_order_value_3m = (value_3m / orders_3m) if orders_3m else 0.0
+            active_months_6m = len({(o[0].year, o[0].month) for o in orders_6m_list})
+
+            last_order_date = max(o[0] for o in cust_orders if o[0] < m_start)
+            days_since_last_order = (m_start - last_order_date).days
+
             distinct_products = set()
-            for o in window_orders:
+            for o in orders_3m_list:
                 distinct_products.update(o[3])
 
-            if prior_orders:
-                last_date = max(o[0] for o in prior_orders)
-                recency_days = float((snapshot_date - last_date).days)
-            else:
-                recency_days = float('nan')
-
-            # Target: fulfilled order inside [m_start, m_end)
             buys_next_month = int(any(m_start <= o[0] < m_end for o in cust_orders))
 
             rows.append(
                 {
-                    'customer_id': customer_id,
+                    'Customer_ID': customer_id,
                     'forecast_month': forecast_month,
+                    'orders_1m': orders_1m,
                     'orders_3m': orders_3m,
-                    'value_3m': value_3m,
+                    'orders_6m': orders_6m,
                     'units_3m': units_3m,
+                    'value_3m': value_3m,
+                    'avg_order_value_3m': avg_order_value_3m,
+                    'active_months_6m': active_months_6m,
+                    'days_since_last_order': days_since_last_order,
                     'distinct_products_3m': len(distinct_products),
-                    'recency_days': recency_days,
+                    'month_of_year': month_of_year,
                     'buys_next_month': buys_next_month,
                 }
             )

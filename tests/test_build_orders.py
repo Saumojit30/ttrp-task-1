@@ -78,17 +78,17 @@ def test_builds_one_row_per_order_with_expected_columns_and_totals(tmp_path):
 
 
 def test_converts_utc_timestamp_to_ist_date(tmp_path):
-    # 2025-01-01 20:00 UTC == 2025-01-02 01:30 IST
+    # AC2: 2025-03-31 20:00 UTC == 2025-04-01 01:30 IST (April, not March)
     events = [
         placed_event(
-            'E1', 'O201', 'C5', '2025-01-01T20:00:00Z',
+            'E1', 'O201', 'C5', '2025-03-31T20:00:00Z',
             [{'product_id': 'P1', 'qty': 1, 'unit_price_inr': 120}],
         ),
     ]
     out_path = tmp_path / 'orders.parquet'
     build_orders(write_jsonl(tmp_path, events), out_path)
     loaded = pd.read_parquet(out_path)
-    assert loaded.loc[0, 'order_date'] == date(2025, 1, 2)
+    assert loaded.loc[0, 'order_date'] == date(2025, 4, 1)
 
 
 def test_stops_when_order_has_no_placed_event(tmp_path):

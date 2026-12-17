@@ -8,8 +8,8 @@
     "FULFILLED": 2134,
     "RETURNED": 99
   },
-  "customer_month_rows_written": 2115,
-  "unique_customers": 235,
+  "customer_month_rows_written": 1856,
+  "unique_customers": 231,
   "complete_months": [
     "2025-01",
     "2025-02",
@@ -25,6 +25,8 @@
     "2025-12"
   ],
   "forecast_months": [
+    "2025-02",
+    "2025-03",
     "2025-04",
     "2025-05",
     "2025-06",
@@ -35,6 +37,6 @@
     "2025-11",
     "2025-12"
   ],
-  "positive_target_count": 1261,
-  "negative_target_count": 854
+  "positive_target_count": 1297,
+  "negative_target_count": 559
 }
