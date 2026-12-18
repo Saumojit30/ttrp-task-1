@@ -1,0 +1,398 @@
+{
+  "monthly_reconciliation": [
+    {
+      "month": "2025-01",
+      "dataset": {
+        "orders": 105,
+        "customers": 82,
+        "total_value": 1279455
+      },
+      "raw": {
+        "orders": 105,
+        "customers": 82,
+        "total_value": 1279455
+      }
+    },
+    {
+      "month": "2025-02",
+      "dataset": {
+        "orders": 149,
+        "customers": 102,
+        "total_value": 1570930
+      },
+      "raw": {
+        "orders": 149,
+        "customers": 102,
+        "total_value": 1570930
+      }
+    },
+    {
+      "month": "2025-03",
+      "dataset": {
+        "orders": 163,
+        "customers": 114,
+        "total_value": 1813635
+      },
+      "raw": {
+        "orders": 163,
+        "customers": 114,
+        "total_value": 1813635
+      }
+    },
+    {
+      "month": "2025-04",
+      "dataset": {
+        "orders": 175,
+        "customers": 121,
+        "total_value": 2211960
+      },
+      "raw": {
+        "orders": 175,
+        "customers": 121,
+        "total_value": 2211960
+      }
+    },
+    {
+      "month": "2025-05",
+      "dataset": {
+        "orders": 182,
+        "customers": 122,
+        "total_value": 2006885
+      },
+      "raw": {
+        "orders": 182,
+        "customers": 122,
+        "total_value": 2006885
+      }
+    },
+    {
+      "month": "2025-06",
+      "dataset": {
+        "orders": 195,
+        "customers": 129,
+        "total_value": 2091005
+      },
+      "raw": {
+        "orders": 195,
+        "customers": 129,
+        "total_value": 2091005
+      }
+    },
+    {
+      "month": "2025-07",
+      "dataset": {
+        "orders": 217,
+        "customers": 147,
+        "total_value": 2437270
+      },
+      "raw": {
+        "orders": 217,
+        "customers": 147,
+        "total_value": 2437270
+      }
+    },
+    {
+      "month": "2025-08",
+      "dataset": {
+        "orders": 247,
+        "customers": 158,
+        "total_value": 2983760
+      },
+      "raw": {
+        "orders": 247,
+        "customers": 158,
+        "total_value": 2983760
+      }
+    },
+    {
+      "month": "2025-09",
+      "dataset": {
+        "orders": 246,
+        "customers": 165,
+        "total_value": 3085965
+      },
+      "raw": {
+        "orders": 246,
+        "customers": 165,
+        "total_value": 3085965
+      }
+    },
+    {
+      "month": "2025-10",
+      "dataset": {
+        "orders": 245,
+        "customers": 162,
+        "total_value": 2915680
+      },
+      "raw": {
+        "orders": 245,
+        "customers": 162,
+        "total_value": 2915680
+      }
+    },
+    {
+      "month": "2025-11",
+      "dataset": {
+        "orders": 259,
+        "customers": 168,
+        "total_value": 3259415
+      },
+      "raw": {
+        "orders": 259,
+        "customers": 168,
+        "total_value": 3259415
+      }
+    },
+    {
+      "month": "2025-12",
+      "dataset": {
+        "orders": 254,
+        "customers": 172,
+        "total_value": 3147305
+      },
+      "raw": {
+        "orders": 254,
+        "customers": 172,
+        "total_value": 3147305
+      }
+    }
+  ],
+  "new_vs_returning": [
+    {
+      "month": "2025-01",
+      "new": {
+        "orders": 93,
+        "median": 7815.0,
+        "q25": 2160.0,
+        "q75": 18000.0,
+        "iqr": 15840.0,
+        "customers": 75
+      },
+      "returning": {
+        "orders": 0,
+        "median": null,
+        "q25": null,
+        "q75": null,
+        "iqr": null,
+        "customers": 0
+      }
+    },
+    {
+      "month": "2025-02",
+      "new": {
+        "orders": 40,
+        "median": 6327.5,
+        "q25": 2373.75,
+        "q75": 14947.5,
+        "iqr": 12573.75,
+        "customers": 30
+      },
+      "returning": {
+        "orders": 88,
+        "median": 6662.5,
+        "q25": 2513.75,
+        "q75": 13885.0,
+        "iqr": 11371.25,
+        "customers": 62
+      }
+    },
+    {
+      "month": "2025-03",
+      "new": {
+        "orders": 35,
+        "median": 7840.0,
+        "q25": 3870.0,
+        "q75": 20197.5,
+        "iqr": 16327.5,
+        "customers": 30
+      },
+      "returning": {
+        "orders": 112,
+        "median": 7700.0,
+        "q25": 2280.0,
+        "q75": 15822.5,
+        "iqr": 13542.5,
+        "customers": 79
+      }
+    },
+    {
+      "month": "2025-04",
+      "new": {
+        "orders": 17,
+        "median": 9185.0,
+        "q25": 1700.0,
+        "q75": 22430.0,
+        "iqr": 20730.0,
+        "customers": 15
+      },
+      "returning": {
+        "orders": 140,
+        "median": 9462.5,
+        "q25": 3990.0,
+        "q75": 19031.25,
+        "iqr": 15041.25,
+        "customers": 100
+      }
+    },
+    {
+      "month": "2025-05",
+      "new": {
+        "orders": 21,
+        "median": 6000.0,
+        "q25": 1350.0,
+        "q75": 15720.0,
+        "iqr": 14370.0,
+        "customers": 15
+      },
+      "returning": {
+        "orders": 137,
+        "median": 9100.0,
+        "q25": 3870.0,
+        "q75": 16710.0,
+        "iqr": 12840.0,
+        "customers": 99
+      }
+    },
+    {
+      "month": "2025-06",
+      "new": {
+        "orders": 12,
+        "median": 5152.5,
+        "q25": 2790.0,
+        "q75": 8450.0,
+        "iqr": 5660.0,
+        "customers": 9
+      },
+      "returning": {
+        "orders": 157,
+        "median": 7400.0,
+        "q25": 2700.0,
+        "q75": 16510.0,
+        "iqr": 13810.0,
+        "customers": 113
+      }
+    },
+    {
+      "month": "2025-07",
+      "new": {
+        "orders": 23,
+        "median": 10690.0,
+        "q25": 3410.0,
+        "q75": 13755.0,
+        "iqr": 10345.0,
+        "customers": 17
+      },
+      "returning": {
+        "orders": 162,
+        "median": 7497.5,
+        "q25": 3007.5,
+        "q75": 16435.0,
+        "iqr": 13427.5,
+        "customers": 116
+      }
+    },
+    {
+      "month": "2025-08",
+      "new": {
+        "orders": 18,
+        "median": 5625.0,
+        "q25": 1857.5,
+        "q75": 13222.5,
+        "iqr": 11365.0,
+        "customers": 14
+      },
+      "returning": {
+        "orders": 185,
+        "median": 8160.0,
+        "q25": 2880.0,
+        "q75": 20015.0,
+        "iqr": 17135.0,
+        "customers": 128
+      }
+    },
+    {
+      "month": "2025-09",
+      "new": {
+        "orders": 14,
+        "median": 11867.5,
+        "q25": 3452.5,
+        "q75": 17655.0,
+        "iqr": 14202.5,
+        "customers": 12
+      },
+      "returning": {
+        "orders": 200,
+        "median": 9100.0,
+        "q25": 2807.5,
+        "q75": 17985.0,
+        "iqr": 15177.5,
+        "customers": 145
+      }
+    },
+    {
+      "month": "2025-10",
+      "new": {
+        "orders": 9,
+        "median": 6020.0,
+        "q25": 1530.0,
+        "q75": 11180.0,
+        "iqr": 9650.0,
+        "customers": 9
+      },
+      "returning": {
+        "orders": 203,
+        "median": 7270.0,
+        "q25": 2535.0,
+        "q75": 17205.0,
+        "iqr": 14670.0,
+        "customers": 142
+      }
+    },
+    {
+      "month": "2025-11",
+      "new": {
+        "orders": 7,
+        "median": 9540.0,
+        "q25": 6875.0,
+        "q75": 14830.0,
+        "iqr": 7955.0,
+        "customers": 5
+      },
+      "returning": {
+        "orders": 231,
+        "median": 8800.0,
+        "q25": 3385.0,
+        "q75": 18695.0,
+        "iqr": 15310.0,
+        "customers": 158
+      }
+    },
+    {
+      "month": "2025-12",
+      "new": {
+        "orders": 3,
+        "median": 13350.0,
+        "q25": 8325.0,
+        "q75": 13695.0,
+        "iqr": 5370.0,
+        "customers": 2
+      },
+      "returning": {
+        "orders": 227,
+        "median": 8815.0,
+        "q25": 2865.0,
+        "q75": 18150.0,
+        "iqr": 15285.0,
+        "customers": 162
+      }
+    }
+  ],
+  "bootstrap_median_diff": {
+    "observed_diff": 420.0,
+    "ci_low": -1290.0,
+    "ci_high": 2010.25,
+    "n_boot": 2000,
+    "seed": 42,
+    "n_customers": 233
+  }
+}
